@@ -1,0 +1,2918 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Kru Nui Classroom Links</title>
+  <style>
+    :root {
+      --bg1: #0a3a33;
+      --bg2: #0e5a49;
+      --bg3: #0b2c25;
+      --glass: rgba(255,255,255,.12);
+      --glass2: rgba(255,255,255,.18);
+      --stroke: rgba(255,255,255,.18);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --yellow: #ffd400;
+      --red: #ff3b3b;
+      --blue: #4aa3ff;
+      --good: #38d9a9;
+      --warn: #ffd43b;
+      --danger: #ff6b6b;
+      --shadow: 0 16px 40px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(0,255,140,.25), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(0,160,255,.18), transparent 55%),
+        radial-gradient(1000px 700px at 40% 90%, rgba(255,220,0,.12), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+      background-attachment: fixed;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+    header {
+      padding: 18px 16px 14px;
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.08));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .h1 {
+      margin: 0 0 6px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      color: var(--yellow);
+      text-shadow: 0 2px 10px rgba(0,0,0,.4);
+      font-size: clamp(18px, 2.4vw, 28px);
+    }
+    .h2 {
+      margin: 0 0 8px;
+      font-weight: 800;
+      color: var(--red);
+      font-size: clamp(16px, 2.1vw, 24px);
+      text-shadow: 0 2px 10px rgba(0,0,0,.35);
+    }
+    .h3 {
+      margin: 0;
+      font-weight: 700;
+      color: var(--blue);
+      font-size: clamp(13px, 1.7vw, 18px);
+      text-shadow: 0 2px 10px rgba(0,0,0,.25);
+    }
+
+    .top-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 860px) {
+      .top-row { grid-template-columns: 1fr; }
+    }
+    .panel {
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.07));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .panel-title {
+      margin: 0 0 8px;
+      font-weight: 800;
+      font-size: 14px;
+      color: rgba(255,255,255,.95);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(0,0,0,.20);
+      color: var(--text);
+      outline: none;
+    }
+    input::placeholder { color: rgba(255,255,255,.55); }
+    .btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .btn.green {
+      background: rgba(56,217,169,.18);
+      border-color: rgba(56,217,169,.45);
+    }
+    .btn.small {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .btn:active { transform: translateY(1px); }
+    .note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+      line-height: 1.45;
+    }
+    .hintbar {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px dashed rgba(255,255,255,.25);
+      background: rgba(0,0,0,.14);
+      color: rgba(255,255,255,.78);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .grid-wrap {
+      margin-top: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      box-shadow: var(--shadow);
+      padding: 12px;
+    }
+    .grid-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .grid-head h4 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .card {
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.10);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 10px 8px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.12);
+    }
+    .badge {
+      width: 44px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(255,212,0,.20);
+      border: 1px solid rgba(255,212,0,.40);
+      font-weight: 900;
+      color: rgba(255,255,255,.95);
+      letter-spacing: .6px;
+    }
+    .card-title {
+      font-weight: 800;
+      font-size: 12px;
+      color: rgba(255,255,255,.88);
+    }
+    .card-body {
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .open-btn {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.20);
+      background: rgba(0,0,0,.18);
+      color: rgba(255,255,255,.92);
+      font-weight: 900;
+      padding: 10px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .open-btn:active { transform: translateY(1px); }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.35);
+    }
+    .status-dot.ok { background: rgba(56,217,169,.95); }
+    .status-dot.warn { background: rgba(255,212,59,.95); }
+    .admin-panel {
+      display: none;
+      border-top: 1px dashed rgba(255,255,255,.18);
+      padding-top: 8px;
+      margin-top: 4px;
+      gap: 6px;
+    }
+    body.admin-unlocked .admin-panel { display: grid; }
+    .label {
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(255,255,255,.85);
+    }
+    .url-input { padding: 9px 10px; border-radius: 12px; }
+    .save-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(56,217,169,.45);
+      background: rgba(56,217,169,.18);
+      color: rgba(255,255,255,.95);
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hint {
+      font-size: 11px;
+      color: rgba(255,255,255,.65);
+      line-height: 1.35;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      max-width: 92vw;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.55);
+      color: rgba(255,255,255,.92);
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      display: none;
+      z-index: 99;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="h1">โรงเรียนพระปริยัติธรรม แผนกสามัญศึกษา เขต 1</div>
+      <div class="h2">ห้องเรียนครูหนุ่ย<br/>Kru Nui Classroom</div>
+      <div class="h3">“เพจหมายเลขปุ่มลิงค์สำหรับห้องเรียนครูหนุ่ย”</div>
+    </header>
+
+    <div class="top-row">
+      <section class="panel" aria-label="admin panel">
+        <div class="panel-title">🔐 Admin (มุมซ้ายบน) <span id="adminState" class="pill">Locked</span></div>
+        <div class="row">
+          <input id="adminPw" type="password" placeholder="รหัสผ่าน Admin" autocomplete="off"/>
+          <button id="adminBtn" class="btn green" type="button">Log in</button>
+        </div>
+        <div class="note">
+          • ใส่รหัสผ่านถูกต้อง → จะเห็นช่องกรอก URL และปุ่ม Save ของแต่ละปุ่มลิงก์<br/>
+          • กด “Lock” เพื่อปิดการแก้ไข
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <button id="lockBtn" class="btn small" type="button">Lock</button>
+          <button id="exportBtn" class="btn small" type="button" title="สำรองค่าลิงก์เป็นไฟล์ข้อความ">Export</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="student panel">
+        <div class="panel-title">🎓 นักเรียน (มุมขวาบน)</div>
+        <div class="row">
+          <input id="studentId" inputmode="numeric" placeholder="เลขประจำตัวนักเรียน (6 หลัก)" maxlength="6"/>
+          <button id="checkBtn" class="btn" type="button">ตรวจสอบ</button>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <input id="studentPw" placeholder="รหัสผ่านเข้าใช้งานของนักเรียน" autocomplete="off"/>
+          <button id="autoBtn" class="btn small" type="button">สร้างอัตโนมัติ</button>
+        </div>
+        <div class="note" id="studentNote">• ใส่ข้อมูลให้สัมพันธ์กันตามกติกา เพื่อกดปุ่มลิงก์ได้</div>
+      </section>
+    </div>
+
+    <div class="hintbar">
+      ⚠️ ถ้าเปิดไฟล์นี้ผ่าน “ตัวดูตัวอย่าง” ของแอป (เช่น Google Drive/Files) อาจไม่รันสคริปต์ ทำให้กดลิงก์/บันทึกไม่ได้<br/>
+      แนะนำ: เปิดด้วย “Chrome/Browser” หรืออัปโหลดขึ้น GitHub Pages แล้วเปิดผ่าน https://
+    </div>
+
+    <section class="grid-wrap">
+      <div class="grid-head">
+        <h4>แผงปุ่มลิงก์ 100 ปุ่ม (00–99)</h4>
+        <div class="pill">* ปุ่มที่มีเลข 8 ในหมายเลข: ข้ามตรวจสอบนักเรียนได้</div>
+      </div>
+
+      <div id="grid" class="grid">
+        <div class="card link-card" data-num="00">
+          <div class="card-head">
+            <div class="badge">00</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 00</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="00" type="button">เปิดลิงก์ 00</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="00">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_00">URL สำหรับปุ่ม 00</label>
+              <div class="row">
+                <input id="url_00" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="00" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="01">
+          <div class="card-head">
+            <div class="badge">01</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 01</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="01" type="button">เปิดลิงก์ 01</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="01">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_01">URL สำหรับปุ่ม 01</label>
+              <div class="row">
+                <input id="url_01" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="01" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="02">
+          <div class="card-head">
+            <div class="badge">02</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 02</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="02" type="button">เปิดลิงก์ 02</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="02">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_02">URL สำหรับปุ่ม 02</label>
+              <div class="row">
+                <input id="url_02" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="02" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="03">
+          <div class="card-head">
+            <div class="badge">03</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 03</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="03" type="button">เปิดลิงก์ 03</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="03">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_03">URL สำหรับปุ่ม 03</label>
+              <div class="row">
+                <input id="url_03" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="03" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="04">
+          <div class="card-head">
+            <div class="badge">04</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 04</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="04" type="button">เปิดลิงก์ 04</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="04">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_04">URL สำหรับปุ่ม 04</label>
+              <div class="row">
+                <input id="url_04" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="04" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="05">
+          <div class="card-head">
+            <div class="badge">05</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 05</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="05" type="button">เปิดลิงก์ 05</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="05">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_05">URL สำหรับปุ่ม 05</label>
+              <div class="row">
+                <input id="url_05" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="05" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="06">
+          <div class="card-head">
+            <div class="badge">06</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 06</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="06" type="button">เปิดลิงก์ 06</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="06">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_06">URL สำหรับปุ่ม 06</label>
+              <div class="row">
+                <input id="url_06" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="06" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="07">
+          <div class="card-head">
+            <div class="badge">07</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 07</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="07" type="button">เปิดลิงก์ 07</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="07">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_07">URL สำหรับปุ่ม 07</label>
+              <div class="row">
+                <input id="url_07" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="07" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="08">
+          <div class="card-head">
+            <div class="badge">08</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 08</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="08" type="button">เปิดลิงก์ 08</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="08">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_08">URL สำหรับปุ่ม 08</label>
+              <div class="row">
+                <input id="url_08" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="08" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="09">
+          <div class="card-head">
+            <div class="badge">09</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 09</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="09" type="button">เปิดลิงก์ 09</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="09">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_09">URL สำหรับปุ่ม 09</label>
+              <div class="row">
+                <input id="url_09" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="09" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="10">
+          <div class="card-head">
+            <div class="badge">10</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 10</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="10" type="button">เปิดลิงก์ 10</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="10">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_10">URL สำหรับปุ่ม 10</label>
+              <div class="row">
+                <input id="url_10" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="10" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="11">
+          <div class="card-head">
+            <div class="badge">11</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 11</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="11" type="button">เปิดลิงก์ 11</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="11">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_11">URL สำหรับปุ่ม 11</label>
+              <div class="row">
+                <input id="url_11" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="11" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="12">
+          <div class="card-head">
+            <div class="badge">12</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 12</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="12" type="button">เปิดลิงก์ 12</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="12">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_12">URL สำหรับปุ่ม 12</label>
+              <div class="row">
+                <input id="url_12" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="12" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="13">
+          <div class="card-head">
+            <div class="badge">13</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 13</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="13" type="button">เปิดลิงก์ 13</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="13">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_13">URL สำหรับปุ่ม 13</label>
+              <div class="row">
+                <input id="url_13" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="13" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="14">
+          <div class="card-head">
+            <div class="badge">14</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 14</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="14" type="button">เปิดลิงก์ 14</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="14">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_14">URL สำหรับปุ่ม 14</label>
+              <div class="row">
+                <input id="url_14" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="14" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="15">
+          <div class="card-head">
+            <div class="badge">15</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 15</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="15" type="button">เปิดลิงก์ 15</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="15">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_15">URL สำหรับปุ่ม 15</label>
+              <div class="row">
+                <input id="url_15" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="15" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="16">
+          <div class="card-head">
+            <div class="badge">16</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 16</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="16" type="button">เปิดลิงก์ 16</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="16">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_16">URL สำหรับปุ่ม 16</label>
+              <div class="row">
+                <input id="url_16" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="16" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="17">
+          <div class="card-head">
+            <div class="badge">17</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 17</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="17" type="button">เปิดลิงก์ 17</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="17">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_17">URL สำหรับปุ่ม 17</label>
+              <div class="row">
+                <input id="url_17" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="17" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="18">
+          <div class="card-head">
+            <div class="badge">18</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 18</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="18" type="button">เปิดลิงก์ 18</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="18">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_18">URL สำหรับปุ่ม 18</label>
+              <div class="row">
+                <input id="url_18" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="18" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="19">
+          <div class="card-head">
+            <div class="badge">19</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 19</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="19" type="button">เปิดลิงก์ 19</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="19">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_19">URL สำหรับปุ่ม 19</label>
+              <div class="row">
+                <input id="url_19" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="19" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="20">
+          <div class="card-head">
+            <div class="badge">20</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 20</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="20" type="button">เปิดลิงก์ 20</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="20">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_20">URL สำหรับปุ่ม 20</label>
+              <div class="row">
+                <input id="url_20" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="20" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="21">
+          <div class="card-head">
+            <div class="badge">21</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 21</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="21" type="button">เปิดลิงก์ 21</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="21">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_21">URL สำหรับปุ่ม 21</label>
+              <div class="row">
+                <input id="url_21" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="21" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="22">
+          <div class="card-head">
+            <div class="badge">22</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 22</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="22" type="button">เปิดลิงก์ 22</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="22">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_22">URL สำหรับปุ่ม 22</label>
+              <div class="row">
+                <input id="url_22" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="22" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="23">
+          <div class="card-head">
+            <div class="badge">23</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 23</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="23" type="button">เปิดลิงก์ 23</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="23">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_23">URL สำหรับปุ่ม 23</label>
+              <div class="row">
+                <input id="url_23" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="23" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="24">
+          <div class="card-head">
+            <div class="badge">24</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 24</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="24" type="button">เปิดลิงก์ 24</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="24">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_24">URL สำหรับปุ่ม 24</label>
+              <div class="row">
+                <input id="url_24" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="24" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="25">
+          <div class="card-head">
+            <div class="badge">25</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 25</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="25" type="button">เปิดลิงก์ 25</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="25">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_25">URL สำหรับปุ่ม 25</label>
+              <div class="row">
+                <input id="url_25" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="25" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="26">
+          <div class="card-head">
+            <div class="badge">26</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 26</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="26" type="button">เปิดลิงก์ 26</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="26">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_26">URL สำหรับปุ่ม 26</label>
+              <div class="row">
+                <input id="url_26" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="26" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="27">
+          <div class="card-head">
+            <div class="badge">27</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 27</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="27" type="button">เปิดลิงก์ 27</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="27">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_27">URL สำหรับปุ่ม 27</label>
+              <div class="row">
+                <input id="url_27" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="27" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="28">
+          <div class="card-head">
+            <div class="badge">28</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 28</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="28" type="button">เปิดลิงก์ 28</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="28">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_28">URL สำหรับปุ่ม 28</label>
+              <div class="row">
+                <input id="url_28" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="28" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="29">
+          <div class="card-head">
+            <div class="badge">29</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 29</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="29" type="button">เปิดลิงก์ 29</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="29">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_29">URL สำหรับปุ่ม 29</label>
+              <div class="row">
+                <input id="url_29" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="29" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="30">
+          <div class="card-head">
+            <div class="badge">30</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 30</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="30" type="button">เปิดลิงก์ 30</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="30">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_30">URL สำหรับปุ่ม 30</label>
+              <div class="row">
+                <input id="url_30" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="30" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="31">
+          <div class="card-head">
+            <div class="badge">31</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 31</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="31" type="button">เปิดลิงก์ 31</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="31">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_31">URL สำหรับปุ่ม 31</label>
+              <div class="row">
+                <input id="url_31" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="31" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="32">
+          <div class="card-head">
+            <div class="badge">32</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 32</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="32" type="button">เปิดลิงก์ 32</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="32">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_32">URL สำหรับปุ่ม 32</label>
+              <div class="row">
+                <input id="url_32" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="32" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="33">
+          <div class="card-head">
+            <div class="badge">33</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 33</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="33" type="button">เปิดลิงก์ 33</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="33">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_33">URL สำหรับปุ่ม 33</label>
+              <div class="row">
+                <input id="url_33" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="33" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="34">
+          <div class="card-head">
+            <div class="badge">34</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 34</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="34" type="button">เปิดลิงก์ 34</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="34">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_34">URL สำหรับปุ่ม 34</label>
+              <div class="row">
+                <input id="url_34" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="34" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="35">
+          <div class="card-head">
+            <div class="badge">35</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 35</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="35" type="button">เปิดลิงก์ 35</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="35">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_35">URL สำหรับปุ่ม 35</label>
+              <div class="row">
+                <input id="url_35" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="35" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="36">
+          <div class="card-head">
+            <div class="badge">36</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 36</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="36" type="button">เปิดลิงก์ 36</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="36">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_36">URL สำหรับปุ่ม 36</label>
+              <div class="row">
+                <input id="url_36" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="36" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="37">
+          <div class="card-head">
+            <div class="badge">37</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 37</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="37" type="button">เปิดลิงก์ 37</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="37">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_37">URL สำหรับปุ่ม 37</label>
+              <div class="row">
+                <input id="url_37" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="37" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="38">
+          <div class="card-head">
+            <div class="badge">38</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 38</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="38" type="button">เปิดลิงก์ 38</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="38">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_38">URL สำหรับปุ่ม 38</label>
+              <div class="row">
+                <input id="url_38" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="38" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="39">
+          <div class="card-head">
+            <div class="badge">39</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 39</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="39" type="button">เปิดลิงก์ 39</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="39">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_39">URL สำหรับปุ่ม 39</label>
+              <div class="row">
+                <input id="url_39" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="39" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="40">
+          <div class="card-head">
+            <div class="badge">40</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 40</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="40" type="button">เปิดลิงก์ 40</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="40">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_40">URL สำหรับปุ่ม 40</label>
+              <div class="row">
+                <input id="url_40" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="40" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="41">
+          <div class="card-head">
+            <div class="badge">41</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 41</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="41" type="button">เปิดลิงก์ 41</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="41">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_41">URL สำหรับปุ่ม 41</label>
+              <div class="row">
+                <input id="url_41" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="41" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="42">
+          <div class="card-head">
+            <div class="badge">42</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 42</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="42" type="button">เปิดลิงก์ 42</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="42">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_42">URL สำหรับปุ่ม 42</label>
+              <div class="row">
+                <input id="url_42" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="42" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="43">
+          <div class="card-head">
+            <div class="badge">43</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 43</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="43" type="button">เปิดลิงก์ 43</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="43">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_43">URL สำหรับปุ่ม 43</label>
+              <div class="row">
+                <input id="url_43" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="43" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="44">
+          <div class="card-head">
+            <div class="badge">44</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 44</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="44" type="button">เปิดลิงก์ 44</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="44">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_44">URL สำหรับปุ่ม 44</label>
+              <div class="row">
+                <input id="url_44" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="44" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="45">
+          <div class="card-head">
+            <div class="badge">45</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 45</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="45" type="button">เปิดลิงก์ 45</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="45">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_45">URL สำหรับปุ่ม 45</label>
+              <div class="row">
+                <input id="url_45" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="45" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="46">
+          <div class="card-head">
+            <div class="badge">46</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 46</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="46" type="button">เปิดลิงก์ 46</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="46">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_46">URL สำหรับปุ่ม 46</label>
+              <div class="row">
+                <input id="url_46" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="46" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="47">
+          <div class="card-head">
+            <div class="badge">47</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 47</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="47" type="button">เปิดลิงก์ 47</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="47">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_47">URL สำหรับปุ่ม 47</label>
+              <div class="row">
+                <input id="url_47" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="47" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="48">
+          <div class="card-head">
+            <div class="badge">48</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 48</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="48" type="button">เปิดลิงก์ 48</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="48">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_48">URL สำหรับปุ่ม 48</label>
+              <div class="row">
+                <input id="url_48" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="48" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="49">
+          <div class="card-head">
+            <div class="badge">49</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 49</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="49" type="button">เปิดลิงก์ 49</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="49">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_49">URL สำหรับปุ่ม 49</label>
+              <div class="row">
+                <input id="url_49" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="49" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="50">
+          <div class="card-head">
+            <div class="badge">50</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 50</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="50" type="button">เปิดลิงก์ 50</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="50">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_50">URL สำหรับปุ่ม 50</label>
+              <div class="row">
+                <input id="url_50" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="50" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="51">
+          <div class="card-head">
+            <div class="badge">51</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 51</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="51" type="button">เปิดลิงก์ 51</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="51">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_51">URL สำหรับปุ่ม 51</label>
+              <div class="row">
+                <input id="url_51" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="51" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="52">
+          <div class="card-head">
+            <div class="badge">52</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 52</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="52" type="button">เปิดลิงก์ 52</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="52">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_52">URL สำหรับปุ่ม 52</label>
+              <div class="row">
+                <input id="url_52" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="52" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="53">
+          <div class="card-head">
+            <div class="badge">53</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 53</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="53" type="button">เปิดลิงก์ 53</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="53">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_53">URL สำหรับปุ่ม 53</label>
+              <div class="row">
+                <input id="url_53" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="53" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="54">
+          <div class="card-head">
+            <div class="badge">54</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 54</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="54" type="button">เปิดลิงก์ 54</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="54">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_54">URL สำหรับปุ่ม 54</label>
+              <div class="row">
+                <input id="url_54" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="54" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="55">
+          <div class="card-head">
+            <div class="badge">55</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 55</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="55" type="button">เปิดลิงก์ 55</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="55">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_55">URL สำหรับปุ่ม 55</label>
+              <div class="row">
+                <input id="url_55" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="55" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="56">
+          <div class="card-head">
+            <div class="badge">56</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 56</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="56" type="button">เปิดลิงก์ 56</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="56">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_56">URL สำหรับปุ่ม 56</label>
+              <div class="row">
+                <input id="url_56" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="56" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="57">
+          <div class="card-head">
+            <div class="badge">57</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 57</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="57" type="button">เปิดลิงก์ 57</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="57">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_57">URL สำหรับปุ่ม 57</label>
+              <div class="row">
+                <input id="url_57" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="57" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="58">
+          <div class="card-head">
+            <div class="badge">58</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 58</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="58" type="button">เปิดลิงก์ 58</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="58">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_58">URL สำหรับปุ่ม 58</label>
+              <div class="row">
+                <input id="url_58" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="58" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="59">
+          <div class="card-head">
+            <div class="badge">59</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 59</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="59" type="button">เปิดลิงก์ 59</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="59">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_59">URL สำหรับปุ่ม 59</label>
+              <div class="row">
+                <input id="url_59" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="59" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="60">
+          <div class="card-head">
+            <div class="badge">60</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 60</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="60" type="button">เปิดลิงก์ 60</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="60">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_60">URL สำหรับปุ่ม 60</label>
+              <div class="row">
+                <input id="url_60" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="60" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="61">
+          <div class="card-head">
+            <div class="badge">61</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 61</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="61" type="button">เปิดลิงก์ 61</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="61">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_61">URL สำหรับปุ่ม 61</label>
+              <div class="row">
+                <input id="url_61" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="61" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="62">
+          <div class="card-head">
+            <div class="badge">62</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 62</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="62" type="button">เปิดลิงก์ 62</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="62">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_62">URL สำหรับปุ่ม 62</label>
+              <div class="row">
+                <input id="url_62" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="62" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="63">
+          <div class="card-head">
+            <div class="badge">63</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 63</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="63" type="button">เปิดลิงก์ 63</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="63">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_63">URL สำหรับปุ่ม 63</label>
+              <div class="row">
+                <input id="url_63" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="63" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="64">
+          <div class="card-head">
+            <div class="badge">64</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 64</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="64" type="button">เปิดลิงก์ 64</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="64">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_64">URL สำหรับปุ่ม 64</label>
+              <div class="row">
+                <input id="url_64" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="64" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="65">
+          <div class="card-head">
+            <div class="badge">65</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 65</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="65" type="button">เปิดลิงก์ 65</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="65">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_65">URL สำหรับปุ่ม 65</label>
+              <div class="row">
+                <input id="url_65" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="65" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="66">
+          <div class="card-head">
+            <div class="badge">66</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 66</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="66" type="button">เปิดลิงก์ 66</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="66">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_66">URL สำหรับปุ่ม 66</label>
+              <div class="row">
+                <input id="url_66" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="66" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="67">
+          <div class="card-head">
+            <div class="badge">67</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 67</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="67" type="button">เปิดลิงก์ 67</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="67">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_67">URL สำหรับปุ่ม 67</label>
+              <div class="row">
+                <input id="url_67" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="67" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="68">
+          <div class="card-head">
+            <div class="badge">68</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 68</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="68" type="button">เปิดลิงก์ 68</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="68">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_68">URL สำหรับปุ่ม 68</label>
+              <div class="row">
+                <input id="url_68" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="68" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="69">
+          <div class="card-head">
+            <div class="badge">69</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 69</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="69" type="button">เปิดลิงก์ 69</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="69">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_69">URL สำหรับปุ่ม 69</label>
+              <div class="row">
+                <input id="url_69" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="69" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="70">
+          <div class="card-head">
+            <div class="badge">70</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 70</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="70" type="button">เปิดลิงก์ 70</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="70">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_70">URL สำหรับปุ่ม 70</label>
+              <div class="row">
+                <input id="url_70" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="70" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="71">
+          <div class="card-head">
+            <div class="badge">71</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 71</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="71" type="button">เปิดลิงก์ 71</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="71">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_71">URL สำหรับปุ่ม 71</label>
+              <div class="row">
+                <input id="url_71" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="71" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="72">
+          <div class="card-head">
+            <div class="badge">72</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 72</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="72" type="button">เปิดลิงก์ 72</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="72">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_72">URL สำหรับปุ่ม 72</label>
+              <div class="row">
+                <input id="url_72" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="72" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="73">
+          <div class="card-head">
+            <div class="badge">73</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 73</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="73" type="button">เปิดลิงก์ 73</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="73">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_73">URL สำหรับปุ่ม 73</label>
+              <div class="row">
+                <input id="url_73" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="73" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="74">
+          <div class="card-head">
+            <div class="badge">74</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 74</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="74" type="button">เปิดลิงก์ 74</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="74">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_74">URL สำหรับปุ่ม 74</label>
+              <div class="row">
+                <input id="url_74" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="74" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="75">
+          <div class="card-head">
+            <div class="badge">75</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 75</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="75" type="button">เปิดลิงก์ 75</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="75">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_75">URL สำหรับปุ่ม 75</label>
+              <div class="row">
+                <input id="url_75" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="75" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="76">
+          <div class="card-head">
+            <div class="badge">76</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 76</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="76" type="button">เปิดลิงก์ 76</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="76">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_76">URL สำหรับปุ่ม 76</label>
+              <div class="row">
+                <input id="url_76" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="76" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="77">
+          <div class="card-head">
+            <div class="badge">77</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 77</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="77" type="button">เปิดลิงก์ 77</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="77">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_77">URL สำหรับปุ่ม 77</label>
+              <div class="row">
+                <input id="url_77" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="77" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="78">
+          <div class="card-head">
+            <div class="badge">78</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 78</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="78" type="button">เปิดลิงก์ 78</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="78">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_78">URL สำหรับปุ่ม 78</label>
+              <div class="row">
+                <input id="url_78" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="78" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="79">
+          <div class="card-head">
+            <div class="badge">79</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 79</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="79" type="button">เปิดลิงก์ 79</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="79">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_79">URL สำหรับปุ่ม 79</label>
+              <div class="row">
+                <input id="url_79" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="79" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="80">
+          <div class="card-head">
+            <div class="badge">80</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 80</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="80" type="button">เปิดลิงก์ 80</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="80">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_80">URL สำหรับปุ่ม 80</label>
+              <div class="row">
+                <input id="url_80" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="80" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="81">
+          <div class="card-head">
+            <div class="badge">81</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 81</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="81" type="button">เปิดลิงก์ 81</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="81">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_81">URL สำหรับปุ่ม 81</label>
+              <div class="row">
+                <input id="url_81" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="81" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="82">
+          <div class="card-head">
+            <div class="badge">82</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 82</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="82" type="button">เปิดลิงก์ 82</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="82">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_82">URL สำหรับปุ่ม 82</label>
+              <div class="row">
+                <input id="url_82" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="82" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="83">
+          <div class="card-head">
+            <div class="badge">83</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 83</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="83" type="button">เปิดลิงก์ 83</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="83">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_83">URL สำหรับปุ่ม 83</label>
+              <div class="row">
+                <input id="url_83" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="83" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="84">
+          <div class="card-head">
+            <div class="badge">84</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 84</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="84" type="button">เปิดลิงก์ 84</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="84">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_84">URL สำหรับปุ่ม 84</label>
+              <div class="row">
+                <input id="url_84" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="84" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="85">
+          <div class="card-head">
+            <div class="badge">85</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 85</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="85" type="button">เปิดลิงก์ 85</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="85">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_85">URL สำหรับปุ่ม 85</label>
+              <div class="row">
+                <input id="url_85" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="85" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="86">
+          <div class="card-head">
+            <div class="badge">86</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 86</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="86" type="button">เปิดลิงก์ 86</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="86">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_86">URL สำหรับปุ่ม 86</label>
+              <div class="row">
+                <input id="url_86" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="86" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="87">
+          <div class="card-head">
+            <div class="badge">87</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 87</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="87" type="button">เปิดลิงก์ 87</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="87">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_87">URL สำหรับปุ่ม 87</label>
+              <div class="row">
+                <input id="url_87" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="87" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="88">
+          <div class="card-head">
+            <div class="badge">88</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 88</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="88" type="button">เปิดลิงก์ 88</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="88">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_88">URL สำหรับปุ่ม 88</label>
+              <div class="row">
+                <input id="url_88" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="88" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="89">
+          <div class="card-head">
+            <div class="badge">89</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 89</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="89" type="button">เปิดลิงก์ 89</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="89">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_89">URL สำหรับปุ่ม 89</label>
+              <div class="row">
+                <input id="url_89" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="89" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="90">
+          <div class="card-head">
+            <div class="badge">90</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 90</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="90" type="button">เปิดลิงก์ 90</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="90">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_90">URL สำหรับปุ่ม 90</label>
+              <div class="row">
+                <input id="url_90" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="90" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="91">
+          <div class="card-head">
+            <div class="badge">91</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 91</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="91" type="button">เปิดลิงก์ 91</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="91">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_91">URL สำหรับปุ่ม 91</label>
+              <div class="row">
+                <input id="url_91" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="91" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="92">
+          <div class="card-head">
+            <div class="badge">92</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 92</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="92" type="button">เปิดลิงก์ 92</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="92">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_92">URL สำหรับปุ่ม 92</label>
+              <div class="row">
+                <input id="url_92" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="92" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="93">
+          <div class="card-head">
+            <div class="badge">93</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 93</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="93" type="button">เปิดลิงก์ 93</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="93">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_93">URL สำหรับปุ่ม 93</label>
+              <div class="row">
+                <input id="url_93" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="93" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="94">
+          <div class="card-head">
+            <div class="badge">94</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 94</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="94" type="button">เปิดลิงก์ 94</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="94">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_94">URL สำหรับปุ่ม 94</label>
+              <div class="row">
+                <input id="url_94" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="94" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="95">
+          <div class="card-head">
+            <div class="badge">95</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 95</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="95" type="button">เปิดลิงก์ 95</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="95">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_95">URL สำหรับปุ่ม 95</label>
+              <div class="row">
+                <input id="url_95" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="95" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="96">
+          <div class="card-head">
+            <div class="badge">96</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 96</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="96" type="button">เปิดลิงก์ 96</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="96">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_96">URL สำหรับปุ่ม 96</label>
+              <div class="row">
+                <input id="url_96" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="96" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="97">
+          <div class="card-head">
+            <div class="badge">97</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 97</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="97" type="button">เปิดลิงก์ 97</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="97">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_97">URL สำหรับปุ่ม 97</label>
+              <div class="row">
+                <input id="url_97" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="97" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="98">
+          <div class="card-head">
+            <div class="badge">98</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 98</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="98" type="button">เปิดลิงก์ 98</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="98">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_98">URL สำหรับปุ่ม 98</label>
+              <div class="row">
+                <input id="url_98" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="98" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+<div class="card link-card" data-num="99">
+          <div class="card-head">
+            <div class="badge">99</div>
+            <div class="card-title">ปุ่มลิงก์หมายเลข 99</div>
+          </div>
+
+          <div class="card-body">
+            <button class="open-btn" data-num="99" type="button">เปิดลิงก์ 99</button>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text" data-status="99">ยังไม่ได้ตั้งค่า</span>
+            </div>
+
+            <div class="admin-panel" aria-label="admin panel">
+              <label class="label" for="url_99">URL สำหรับปุ่ม 99</label>
+              <div class="row">
+                <input id="url_99" class="url-input" type="url" placeholder="วาง URL ที่นี่ (https://...)" autocomplete="off" spellcheck="false"/>
+                <button class="save-btn" data-num="99" type="button">Save</button>
+              </div>
+              <div class="hint">* URL จะไม่แสดงต่อผู้เรียน (แต่ปุ่มจะพาไปยังลิงก์เมื่อกด)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+  (function() {
+    "use strict";
+
+    // ========= Helpers =========
+    const $ = (id) => document.getElementById(id);
+    const toastEl = $("toast");
+    let toastTimer = null;
+
+    function toast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function onlyDigits(s) {
+      return (s || "").replace(/\D+/g, "");
+    }
+
+    function sumDigits(numStr) {
+      return [...numStr].reduce((acc,ch)=>acc + (ch>='0' && ch<='9' ? (ch.charCodeAt(0)-48):0), 0);
+    }
+
+    function isAdminPwValid(pw) {
+      // 4 digits + '+' + 3 chars; digits sum to 10 or 20; 3 chars include at least one uppercase 'P'
+      const m = /^([0-9]{4})\+(.{3})$/.exec(pw || "");
+      if (!m) return false;
+      const digits = m[1];
+      const tail = m[2];
+      const sd = sumDigits(digits);
+      if (!(sd === 10 || sd === 20)) return false;
+      if (!/P/.test(tail)) return false;
+      return true;
+    }
+
+    function expectedStudentPw(studentId) {
+      const sid = onlyDigits(studentId);
+      if (sid.length !== 6) return null;
+      const s = sumDigits(sid);
+      const last = sid[sid.length-1];
+      return String(s) + "bms" + last;
+    }
+
+    function isStudentAllowedForButton(numStr) {
+      // if number contains '8' => allow always
+      if (String(numStr).includes("8")) return true;
+
+      const sid = onlyDigits($("studentId").value);
+      const spw = ($("studentPw").value || "").trim();
+      const exp = expectedStudentPw(sid);
+      if (!exp) return false;
+      return spw === exp;
+    }
+
+    function storageKey(numStr) {
+      return "kru_nui_link_" + String(numStr).padStart(2,'0');
+    }
+
+    function getLink(numStr) {
+      try {
+        return localStorage.getItem(storageKey(numStr)) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function setLink(numStr, url) {
+      try {
+        localStorage.setItem(storageKey(numStr), url);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function normalizeUrl(url) {
+      const u = (url || "").trim();
+      if (!u) return "";
+      if (/^https?:\/\//i.test(u)) return u;
+      // allow other schemes only if explicitly provided; otherwise default https
+      return "https://" + u;
+    }
+
+    function updateCardStatus(numStr) {
+      const card = document.querySelector('.link-card[data-num="' + numStr + '"]');
+      if (!card) return;
+      const statusText = card.querySelector('[data-status="' + numStr + '"]');
+      const dot = card.querySelector(".status-dot");
+      const url = getLink(numStr);
+
+      if (url) {
+        if (statusText) statusText.textContent = "ตั้งค่าแล้ว";
+        if (dot) {
+          dot.classList.remove("warn");
+          dot.classList.add("ok");
+        }
+      } else {
+        if (statusText) statusText.textContent = "ยังไม่ได้ตั้งค่า";
+        if (dot) {
+          dot.classList.remove("ok");
+          dot.classList.add("warn");
+        }
+      }
+    }
+
+    function hydrateAll() {
+      for (let i=0; i<100; i++) {
+        const num = String(i).padStart(2,'0');
+        const url = getLink(num);
+        const input = $("url_" + num);
+        if (input) input.value = url;
+        updateCardStatus(num);
+      }
+    }
+
+    // ========= Admin Unlock =========
+    const adminState = $("adminState");
+    const adminPw = $("adminPw");
+    const adminBtn = $("adminBtn");
+    const lockBtn = $("lockBtn");
+    const exportBtn = $("exportBtn");
+
+    function setAdminUnlocked(unlocked) {
+      document.body.classList.toggle("admin-unlocked", unlocked);
+      if (adminState) adminState.textContent = unlocked ? "Unlocked" : "Locked";
+      if (adminBtn) adminBtn.textContent = unlocked ? "Logged in" : "Log in";
+    }
+
+    adminBtn?.addEventListener("click", () => {
+      const pw = (adminPw?.value || "").trim();
+      if (!isAdminPwValid(pw)) {
+        toast("รหัสผ่าน Admin ไม่ถูกต้อง");
+        setAdminUnlocked(false);
+        return;
+      }
+      setAdminUnlocked(true);
+      toast("เข้าสู่โหมดแอดมินแล้ว");
+    });
+
+    lockBtn?.addEventListener("click", () => {
+      setAdminUnlocked(false);
+      if (adminPw) adminPw.value = "";
+      toast("ล็อกแล้ว");
+    });
+
+    // ========= Student Helpers =========
+    $("autoBtn")?.addEventListener("click", () => {
+      const sid = onlyDigits($("studentId").value);
+      $("studentId").value = sid.slice(0,6);
+      const exp = expectedStudentPw(sid);
+      if (!exp) {
+        toast("กรอกเลขประจำตัว 6 หลักก่อน");
+        return;
+      }
+      $("studentPw").value = exp;
+      toast("สร้างรหัสผ่านให้แล้ว");
+    });
+
+    $("checkBtn")?.addEventListener("click", () => {
+      const sid = onlyDigits($("studentId").value);
+      $("studentId").value = sid.slice(0,6);
+      const exp = expectedStudentPw(sid);
+      const spw = ($("studentPw").value || "").trim();
+      if (!exp) {
+        toast("เลขประจำตัวต้องเป็น 6 หลัก");
+        return;
+      }
+      if (spw === exp) {
+        toast("รหัสนักเรียนถูกต้อง ✅");
+      } else {
+        toast("รหัสนักเรียนไม่ถูกต้อง ❌");
+      }
+    });
+
+    // ========= Save / Open Handlers =========
+    document.addEventListener("click", (ev) => {
+      const t = ev.target;
+      if (!(t instanceof HTMLElement)) return;
+
+      // Save button
+      if (t.classList.contains("save-btn")) {
+        if (!document.body.classList.contains("admin-unlocked")) {
+          toast("ต้อง Log in เป็นแอดมินก่อน");
+          return;
+        }
+        const num = t.getAttribute("data-num");
+        if (!num) return;
+        const input = $("url_" + num);
+        const url = normalizeUrl(input?.value || "");
+        if (!url) {
+          toast("กรุณาใส่ URL ก่อนกด Save");
+          return;
+        }
+        const ok = setLink(num, url);
+        if (ok) {
+          updateCardStatus(num);
+          toast("บันทึกปุ่ม " + num + " แล้ว");
+        } else {
+          toast("บันทึกไม่สำเร็จ (localStorage อาจถูกปิด)");
+        }
+        return;
+      }
+
+      // Open button
+      if (t.classList.contains("open-btn")) {
+        const num = t.getAttribute("data-num");
+        if (!num) return;
+        const url = getLink(num);
+
+        if (!url) {
+          toast("ปุ่ม " + num + " ยังไม่ได้ตั้งค่า URL");
+          return;
+        }
+
+        if (!isStudentAllowedForButton(num)) {
+          toast("รหัสนักเรียนไม่ถูกต้อง (ยกเว้นปุ่มที่มีเลข 8)");
+          return;
+        }
+
+        // open without revealing on page; destination will appear in browser as usual
+        window.open(url, "_blank", "noopener");
+        return;
+      }
+    });
+
+    exportBtn?.addEventListener("click", () => {
+      // Export localStorage entries as JSON
+      const data = {};
+      for (let i=0;i<100;i++) {
+        const num = String(i).padStart(2,'0');
+        const url = getLink(num);
+        if (url) data[num] = url;
+      }
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "kru_nui_links_backup.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      toast("Export แล้ว");
+    });
+
+    // Init
+    setAdminUnlocked(false);
+    hydrateAll();
+  })();
+  </script>
+</body>
+</html>
